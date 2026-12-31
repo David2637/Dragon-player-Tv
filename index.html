@@ -75,7 +75,7 @@ main{max-width:1500px;margin:auto;padding:30px 4vw 60px}.hero{padding:28px 30px;
 </style></head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="live">Live TV</button><button data-view="guide">TV Guide</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
-<div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><button class="btn secondary" id="pcvrMode" type="button" title="Enter immersive PC virtual reality">PCVR</button><span class="live">● LIVE</span></div></div>
+<div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><button class="btn secondary" id="pcvrMode" type="button" title="Enter immersive VR on a standalone or PC-connected headset">Standalone VR</button><span class="live">● LIVE</span></div></div>
 <aside class="sidebar"><h3>Playlist</h3><div class="sidehint" id="playlistStatus">Loading the default US playlist…</div><div class="side-actions"><button class="btn" id="addPlaylist">Add playlist</button><button class="btn secondary" id="reload">Reload</button></div><p class="sidehint">Dragon TV is a player, not a channel provider. Only use streams you are authorised to access.</p></aside></section>
 <div class="sectionhead"><h2 id="listTitle">All channels</h2><span class="sub" id="shown"></span></div><div id="filters" class="filters"></div><section id="channels" class="channels"><div class="emptylist">Loading channels…</div></section><section id="guidePanel" style="display:none"><div class="side-actions" style="margin:12px 0"><button class="btn secondary" id="reloadGuide">Reload TV guide</button><span class="sidehint" id="guideStatus">Loading programme guide…</span></div><div id="guideChannels" class="channels"><div class="emptylist">Loading TV guide…</div></div></section></main>
 <footer>Dragon TV · Personal streaming player · Stream availability depends on the playlist provider.</footer>
@@ -133,9 +133,9 @@ const video=document.getElementById('video');
 let xrRenderer=null,xrSession=null,xrScreen=null,xrTexture=null;
 pcvrButton.addEventListener('click',async()=>{
  try{
-  if(!navigator.xr){alert('WebXR is not available in this browser. For PCVR, use a WebXR-compatible browser such as Chrome or Edge with your VR runtime running.');return;}
+  if(!navigator.xr){alert('WebXR is not available here. Open Dragon TV in your headset’s built-in browser (for standalone VR), or in a WebXR-compatible PC browser.');return;}
   const supported=await navigator.xr.isSessionSupported('immersive-vr');
-  if(!supported){alert('This browser cannot start immersive VR. Check that your PCVR headset is connected, its runtime is running, and WebXR is enabled.');return;}
+  if(!supported){alert('This browser cannot start immersive VR. On a standalone headset, use its built-in browser and make sure browser VR permissions are enabled. On PC, check that your headset runtime is running.');return;}
   if(!video.src && !video.currentSrc){alert('Choose a channel first, then press PCVR.');return;}
   if(video.paused){try{await video.play();}catch(e){alert('Start playback first, then press PCVR.');return;}}
   if(!xrRenderer){
@@ -164,15 +164,15 @@ pcvrButton.addEventListener('click',async()=>{
   xrRenderer.domElement.style.display='block';
   xrSession=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking']});
   await xrRenderer.xr.setSession(xrSession);
-  pcvrButton.textContent='Exit PCVR';
+  pcvrButton.textContent='Exit VR';
   xrSession.addEventListener('end',()=>{
    xrSession=null;
    if(xrRenderer)xrRenderer.domElement.style.display='none';
-   pcvrButton.textContent='PCVR';
+   pcvrButton.textContent='Standalone VR';
   },{once:true});
  }catch(err){
   console.error('PCVR launch failed',err);
-  alert('Could not start PCVR: '+(err&&err.message?err.message:'VR session unavailable')+'. Check your headset connection and browser permissions.');
+  alert('Could not start VR: '+(err&&err.message?err.message:'VR session unavailable')+'. Check your headset connection and browser permissions.');
  }
 });
 </script>
