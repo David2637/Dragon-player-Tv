@@ -193,6 +193,88 @@ main{max-width:1500px;padding-top:18px}
 .epg-program.empty{color:#7e9bb5;display:block;font-size:11px}
 @media(max-width:760px){header{height:auto;padding:10px 13px}.hero{min-height:0}.epg-head,.epg-row{grid-template-columns:135px repeat(4,minmax(145px,1fr));min-width:715px}.epg-channel{padding:7px}.epg-channel .logo{width:27px;height:27px;flex-basis:27px}}
 
+
+/* Full Dragon TV satellite-box interface refresh */
+:root{--bg:#071b34;--panel:#102f55;--line:#315d88;--red:#168bd2;--muted:#b8cce2}
+html{background:#06162b}
+body{background:linear-gradient(180deg,#0b3157 0,#071b34 210px,#06162b 100%);color:#f5f9ff;font-family:Arial,Helvetica,sans-serif}
+header{height:72px;padding:0 3vw;gap:26px;background:linear-gradient(180deg,#174d7d,#0b2c50);border-bottom:3px solid #4db9f2;box-shadow:0 5px 18px #0007}
+.brand{font-size:23px;letter-spacing:.5px;color:#fff}
+.brandmark{width:39px;height:39px;background:linear-gradient(145deg,#47c2ff,#07518d);border:1px solid #8edbff;border-radius:4px;box-shadow:0 0 12px #3cb8ff55}
+.brand b{color:#75d2ff}
+nav{gap:4px}
+nav button{padding:13px 18px;border:1px solid transparent;border-radius:3px;color:#d7e9f8;font-size:13px;font-weight:700}
+nav button.active,nav button:hover{background:linear-gradient(#168bd2,#075a99);border-color:#70caff;color:#fff;box-shadow:inset 0 -3px #a6e5ff}
+.search{width:min(260px,25vw);background:#061b32;border:1px solid #4b7da5;border-radius:3px;color:#fff}
+main{max-width:1540px;padding:22px 3vw 55px}
+.hero{min-height:105px;padding:20px 26px;margin-bottom:19px;background:linear-gradient(105deg,#1a5688,#0e345c 58%,#092441);border:1px solid #4a83ad;border-left:6px solid #54c4ff;border-radius:3px;box-shadow:0 5px 18px #0004}
+.eyebrow{color:#8cdbff;font-size:11px;letter-spacing:1.4px}
+.hero h1{font-size:30px;margin:5px 0;color:#fff}
+.hero p{font-size:13px;color:#d1e4f4}
+.hero-icon{font-size:48px}
+.sectionhead{margin:20px 0 10px;padding:8px 12px;background:linear-gradient(90deg,#174c79,#0c2a49);border-left:4px solid #4fc2ff;border-bottom:1px solid #38698f}
+.sectionhead h2{font-size:16px;text-transform:uppercase;letter-spacing:.5px}
+.sub{color:#b9d2e6}
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,.75fr);gap:14px}
+.playerbox,.sidebar,.channel{background:linear-gradient(180deg,#12375e,#0b2542);border:1px solid #37658c;border-radius:3px;box-shadow:0 4px 12px #0005}
+.video-wrap{background:#000;outline:1px solid #315d82}
+.playerinfo{padding:13px 16px;background:#09213a;border-top:1px solid #37658c}
+.playerinfo strong{font-size:15px;color:#fff}
+.playerinfo small{color:#b8cee2}
+.live{color:#6ed0ff}
+.sidebar{padding:17px}
+.sidebar h3{font-size:15px;text-transform:uppercase;letter-spacing:.5px;padding-bottom:10px;border-bottom:1px solid #3a6488}
+.sidehint{color:#bdd0e2}
+.btn{background:linear-gradient(#2ba9ef,#0866a7);border:1px solid #70ceff;border-radius:3px;color:#fff;box-shadow:0 2px 5px #0005}
+.btn.secondary{background:linear-gradient(#355b7d,#183957);border:1px solid #6286a5;color:#f4f9ff}
+.filters{padding:5px 0}
+.chip{background:#102f50;border:1px solid #47769c;border-radius:3px;color:#d6e8f7;padding:8px 13px}
+.chip.active{background:linear-gradient(#168bd2,#075a99);border-color:#8bdcff;color:white}
+.channels{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.channel{padding:12px;min-height:68px;align-items:center}
+.channel:hover,.channel.selected{background:#18517d;border-color:#75d3ff;box-shadow:inset 4px 0 #62caff}
+.logo{background:linear-gradient(145deg,#24547b,#102d4c);border:1px solid #46779d;border-radius:3px;color:#a5e3ff}
+.chname{font-size:13px;color:#fff}
+.chgroup{color:#a9c5dc}
+.channel-guide{background:#081d34;border:1px solid #315778;border-radius:2px}
+.guide-line b{color:#70d1ff}
+.guide-line time{color:#b5cce0}
+#guidePanel{background:#061a30;border:1px solid #47779d;border-radius:3px;padding:10px;box-shadow:0 4px 16px #0005}
+#guidePanel:before{content:'DRAGON TV  |  TV GUIDE';background:linear-gradient(#1c5b91,#0d345a);border:1px solid #5a91b8;padding:12px 14px;font-size:14px;letter-spacing:1px}
+#guideChannels{background:#06172a;border:1px solid #37658b}
+.epg-head{background:linear-gradient(#1c5689,#10395f);border-bottom:2px solid #6bd0ff}
+.epg-head div{padding:11px;border-color:#47779d;font-size:12px}
+.epg-row{min-height:74px;background:#0d2b4b;border-color:#315778}
+.epg-row:nth-child(odd){background:#123657}
+.epg-channel{background:#16436b;border-color:#5484a8}
+.epg-channel .chname{font-size:13px;font-weight:bold}
+.epg-program{padding:10px 12px;border-color:#315778}
+.epg-program strong{font-size:13px}
+.epg-program small{color:#b7d1e6}
+.epg-program.current{background:linear-gradient(135deg,#147dbb,#0b4e80);box-shadow:inset 0 0 0 2px #79d5ff}
+.emptylist{background:#0b2540;border:1px dashed #52799a;color:#c3d7e8;border-radius:3px}
+footer{background:#06162a;border-top:1px solid #315778;color:#9cb8ce}
+.modal{background:#000c}
+.dialog{background:linear-gradient(#14395d,#0a223c);border:1px solid #5a88ac;border-radius:4px;box-shadow:0 12px 40px #0009}
+.dialog input{background:#061a30;border:1px solid #4c7698;color:white;border-radius:3px}
+button:focus-visible,input:focus-visible{outline:3px solid #9be2ff;outline-offset:2px}
+@media(max-width:760px){
+ header{height:auto;min-height:0;padding:10px 13px;gap:9px}
+ .brand{font-size:19px}
+ nav{order:3}
+ nav button{padding:10px 12px}
+ .search{width:min(55%,260px)}
+ main{padding:15px 12px 32px}
+ .hero{padding:17px;min-height:0}
+ .hero h1{font-size:24px}
+ .hero-icon{font-size:32px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sectionhead{padding:8px}
+ #guideChannels{overflow-x:auto}
+}
+@media(max-width:420px){.channels{grid-template-columns:1fr}.search{width:100%}.hero-icon{display:none}}
+
 </style></head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="live">Live TV</button><button data-view="guide">TV Guide</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
