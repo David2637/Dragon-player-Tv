@@ -275,12 +275,60 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be2ff;outline-offse
 }
 @media(max-width:420px){.channels{grid-template-columns:1fr}.search{width:100%}.hero-icon{display:none}}
 
+
+/* Sky+HD guide recreation: classic blue EPG proportions and navigation */
+#guidePanel{background:#071a38!important;border:0!important;padding:0!important;overflow:visible!important;box-shadow:none!important}
+#guidePanel:before{display:none!important}
+#guidePanel>.side-actions{padding:8px 12px;margin:0!important;background:#0b2850;border:1px solid #365e8c}
+#skyGuideChrome{background:#061735;padding:0 12px 10px;border:1px solid #345c88;border-bottom:0}
+.sky-topbar{height:48px;display:flex;align-items:center;gap:3px;background:linear-gradient(#a9c8e7,#4c83b8 48%,#174a86);border:1px solid #a4c6e6;padding:4px;color:#eef7ff}
+.sky-topbar span:not(.sky-clock){height:36px;min-width:40px;padding:8px 10px;text-align:center;background:linear-gradient(#7ba7d2,#24568c);border:1px solid #a4c6e6;font-size:17px;font-weight:bold}
+.sky-topbar .sky-top-active{min-width:160px!important;text-align:left!important;background:linear-gradient(#245c99,#092c60)!important;font-size:16px!important}
+.sky-clock{margin-left:auto;padding:0 12px;font-size:12px;font-weight:bold}
+.sky-info{display:grid;grid-template-columns:1fr 230px;gap:18px;min-height:125px;padding:13px 18px;color:#eef6ff}
+.sky-info-copy b{font-size:16px;letter-spacing:.3px}.sky-info-copy p{font-size:14px;line-height:1.4;max-width:700px;margin:5px 0;color:#d8e7f7}.sky-info-copy small{color:#8fb5db;font-size:10px;letter-spacing:1px}
+.sky-mini{height:110px;background:#020a17;border:2px solid #496d96;position:relative;overflow:hidden}
+.sky-mini video{width:100%;height:100%;object-fit:contain}.sky-mini span{position:absolute;bottom:3px;right:5px;background:#071b38cc;padding:2px 5px;font-size:9px}
+.sky-tabs{display:flex;gap:3px;overflow-x:auto;white-space:nowrap;padding:0 0 8px}
+.sky-tabs button{flex:1 0 auto;background:linear-gradient(#6c96c2,#214e82);border:1px solid #9bb9d8;color:#f4f8ff;padding:9px 14px;font-size:12px;font-weight:bold;cursor:pointer}
+.sky-tabs button.chosen{background:linear-gradient(#ffdb79,#e78a18);color:#172b49;border-color:#fff1b5}
+#guideChannels{display:block!important;overflow:auto!important;background:#a8bbd1!important;border:1px solid #d5e4f4!important;padding:5px!important;max-height:70vh}
+.sky-grid-head,.sky-grid-row{display:grid;grid-template-columns:220px repeat(6,minmax(145px,1fr));min-width:1090px}
+.sky-grid-head{background:linear-gradient(#668eb8,#3e6798);color:#102b50;border-bottom:2px solid #e6f1ff;position:sticky;top:0;z-index:2}
+.sky-grid-head>div{padding:8px 9px;border-right:2px solid #d1dfef;font-size:12px;font-weight:bold}
+.sky-grid-row{min-height:55px;background:#244d81;border-bottom:2px solid #b5c9df}
+.sky-grid-row:nth-child(odd){background:#1c4274}
+.sky-channel{display:flex;align-items:center;gap:6px;padding:5px 7px;background:#244f83;border-right:3px solid #d6e2ef;color:white;min-width:0}
+.sky-channel>b{font-size:11px;color:#d6e8fa;min-width:24px}
+.sky-channel>span{width:23px;height:23px;flex:0 0 23px}
+.sky-channel img{width:100%;height:100%;object-fit:contain;background:white}
+.sky-channel strong{font-size:11px;line-height:1.15;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sky-channel .btn{margin-left:auto;padding:5px 6px;font-size:9px;flex:0 0 auto}
+.sky-program{min-width:0;padding:6px 8px;border-right:2px solid #b9cde2;background:#2b568c;color:#f5f8ff;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden}
+.sky-grid-row:nth-child(odd) .sky-program{background:#315f96}
+.sky-program strong{font-size:11px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sky-program small{font-size:9px;color:#c7d9ed;white-space:nowrap}
+.sky-program.selected-program{background:linear-gradient(#ffe18a,#f0a52b)!important;color:#173052;box-shadow:inset 0 0 0 2px #fff4c5}
+.sky-program.selected-program small{color:#29486b}
+.sky-program.empty-slot{color:#c5d4e4;text-align:center}
+.sky-shortcuts{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:#b7c9dc;color:#183456;padding:9px 14px;font-size:12px;font-weight:bold;border:1px solid #e2ebf5;border-top:0}
+.sky-shortcuts span{white-space:nowrap}.sky-shortcuts b{margin-left:auto;font-size:10px}
+.sky-shortcuts i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid white}
+.red-dot{background:#d72b38}.green-dot{background:#20a64b}.yellow-dot{background:#e4b327}.blue-dot{background:#258bd5}
+@media(max-width:760px){.sky-info{grid-template-columns:1fr 120px;gap:8px;padding:10px 5px}.sky-mini{height:76px}.sky-info-copy p{font-size:11px}.sky-topbar span:not(.sky-clock){min-width:32px;padding:8px 5px}.sky-topbar .sky-top-active{min-width:120px!important}.sky-shortcuts{gap:9px;font-size:10px}.sky-shortcuts b{display:none}#guideChannels{max-height:65vh}}
+
 </style></head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="live">Live TV</button><button data-view="guide">TV Guide</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
 <div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><button class="btn secondary" id="pcvrMode" type="button" title="Enter immersive VR on a standalone or PC-connected headset">Standalone VR</button><span class="live">● LIVE</span></div></div>
 <aside class="sidebar"><h3>Playlist</h3><div class="sidehint" id="playlistStatus">Loading the default US playlist…</div><div class="side-actions"><button class="btn" id="addPlaylist">Add playlist</button><button class="btn secondary" id="reload">Reload</button></div><p class="sidehint">Dragon TV is a player, not a channel provider. Only use streams you are authorised to access.</p></aside></section>
-<div class="sectionhead"><h2 id="listTitle">All channels</h2><span class="sub" id="shown"></span></div><div id="filters" class="filters"></div><section id="channels" class="channels"><div class="emptylist">Loading channels…</div></section><section id="guidePanel" style="display:none"><div class="side-actions" style="margin:12px 0"><button class="btn secondary" id="reloadGuide">Reload TV guide</button><span class="sidehint" id="guideStatus">Loading programme guide…</span></div><div id="guideChannels" class="channels"><div class="emptylist">Loading TV guide…</div></div></section></main>
+<div class="sectionhead"><h2 id="listTitle">All channels</h2><span class="sub" id="shown"></span></div><div id="filters" class="filters"></div><section id="channels" class="channels"><div class="emptylist">Loading channels…</div></section><section id="guidePanel" style="display:none"><div class="side-actions" style="margin:12px 0"><button class="btn secondary" id="reloadGuide">Reload TV guide</button><span class="sidehint" id="guideStatus">Loading programme guide…</span></div><div id="skyGuideChrome">
+ <div class="sky-topbar"><span class="sky-top-active">▦ &nbsp; TV GUIDE</span><span>◉</span><span>☼</span><span>◆</span><span>♟</span><span>◖</span><span>⌕</span><span>▣</span><span class="sky-clock" id="skyClock"></span></div>
+ <div class="sky-info"><div class="sky-info-copy"><b id="skyCategoryTitle">ALL CHANNELS</b><p id="skyCategoryInfo">Browse what's on now and next. Select a programme to see its details, or choose Watch to start the channel.</p><small>DRAGON TV · PROGRAMME GUIDE</small></div><div class="sky-mini"><video id="miniGuideVideo" muted playsinline></video><span>MINI TV</span></div></div>
+ <div class="sky-tabs" id="skyGuideTabs"><button class="chosen" data-guide-filter="All">ALL CHANNELS</button><button data-guide-filter="HD">HD</button><button data-guide-filter="Entertainment">ENTERTAIN</button><button data-guide-filter="Documentaries">DOCS</button><button data-guide-filter="Lifestyle">LIFESTYLE</button><button data-guide-filter="Movies">MOVIES</button><button data-guide-filter="Sports">SPORTS</button><button data-guide-filter="Favourites">FAVOURITES</button></div>
+ </div>
+ <div id="guideChannels"><div class="emptylist">Loading TV guide…</div></div>
+ <div class="sky-shortcuts"><span><i class="red-dot"></i> On Demand</span><span><i class="green-dot"></i> Planner</span><span><i class="yellow-dot"></i> Favourites</span><span><i class="blue-dot"></i> Search</span><b>Use arrow keys to browse · Select to watch</b></div></section></main>
 <footer>Dragon TV · Personal streaming player · Stream availability depends on the playlist provider.</footer>
 <div class="modal" id="modal"><div class="dialog"><h2>Add a playlist</h2><p>Paste an M3U or M3U8 playlist URL. This replaces the current playlist for this session.</p><input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u"><div class="dialog-actions"><button class="btn secondary" id="cancel">Cancel</button><button class="btn" id="loadCustom">Load playlist</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script>
@@ -306,35 +354,44 @@ function xmltvDate(value){const m=value.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{
 async function loadGuide(){ $('guideStatus').textContent='Loading programme listings…';try{const r=await fetch(guideUrl);if(!r.ok)throw new Error('HTTP '+r.status);const xml=new DOMParser().parseFromString(await r.text(),'application/xml');if(xml.querySelector('parsererror'))throw new Error('Invalid XML guide');guideChannelNames=[...xml.querySelectorAll('channel')].map(ch=>({id:ch.getAttribute('id')||'',names:[...ch.querySelectorAll('display-name')].map(n=>n.textContent.trim()).filter(Boolean)}));guidePrograms=[...xml.querySelectorAll('programme')].map(p=>({channel:p.getAttribute('channel'),start:xmltvDate(p.getAttribute('start')||''),stop:xmltvDate(p.getAttribute('stop')||''),title:p.querySelector('title')?.textContent||'Untitled programme',desc:p.querySelector('desc')?.textContent||''}));$('guideStatus').textContent=guidePrograms.length.toLocaleString()+' programme listings loaded';if(view==='guide')renderGuide();}catch(e){$('guideStatus').textContent='TV guide unavailable: '+e.message+' (the guide host may block browser access).';$('guideChannels').innerHTML='<div class="emptylist">Could not load the TV guide. Try again later or use a different XMLTV source.</div>';}}
 function guideKey(s){return String(s||'').toLowerCase().replace(/\\b(hd|fhd|uhd|4k|1080p|720p|east|west|usa|us)\\b/g,'').replace(/[^a-z0-9]/g,'');}
 function renderGuide(){
- const now=new Date(), byId=new Map(), byName=[];
- guideChannelNames.forEach(ch=>{
-  const k=guideKey(ch.id);if(k&&!byId.has(k))byId.set(k,ch.id);
-  ch.names.forEach(n=>{const key=guideKey(n);if(key)byName.push({key,id:ch.id});});
- });
- const programsByChannel=new Map();
- guidePrograms.forEach(p=>{if(p.stop>now){if(!programsByChannel.has(p.channel))programsByChannel.set(p.channel,[]);programsByChannel.get(p.channel).push(p);}});
+ const now=new Date(), startTime=new Date(now);startTime.setMinutes(Math.floor(now.getMinutes()/30)*30,0,0);
+ const slots=6, slotMs=30*60*1000, filter=window.guideFilter||'All';
+ const byId=new Map(),byName=[];
+ guideChannelNames.forEach(ch=>{const k=guideKey(ch.id);if(k&&!byId.has(k))byId.set(k,ch.id);ch.names.forEach(n=>{const key=guideKey(n);if(key)byName.push({key,id:ch.id});});});
  const rows=allChannels.map(channel=>{
-  const candidates=[channel.tvgId,channel.tvgName,channel.name].map(guideKey).filter(k=>k.length>=3);
-  let id='';
-  for(const k of candidates){if(byId.has(k)){id=byId.get(k);break;}}
-  if(!id)for(const k of candidates){const hit=byName.find(x=>x.key===k);if(hit){id=hit.id;break;}}
-  if(!id)for(const k of candidates){if(k.length<5)continue;const hit=byName.find(x=>x.key.length>=5&&(x.key.includes(k)||k.includes(x.key)));if(hit){id=hit.id;break;}}
-  const shows=(programsByChannel.get(id)||[]).sort((a,b)=>a.start-b.start).slice(0,4);
+  const keys=[channel.tvgId,channel.tvgName,channel.name].map(guideKey).filter(k=>k.length>=3);let id='';
+  for(const k of keys){if(byId.has(k)){id=byId.get(k);break;}}
+  if(!id)for(const k of keys){const hit=byName.find(x=>x.key===k);if(hit){id=hit.id;break;}}
+  if(!id)for(const k of keys){if(k.length<5)continue;const hit=byName.find(x=>x.key.length>=5&&(x.key===k||x.key.includes(k)||k.includes(x.key)));if(hit){id=hit.id;break;}}
+  const shows=guidePrograms.filter(p=>p.channel===id&&p.stop>startTime&&p.start<new Date(startTime.getTime()+slots*slotMs)).sort((a,b)=>a.start-b.start);
   return {channel,shows};
  }).filter(x=>x.shows.length);
- const times=[0,1,2,3].map(i=>new Date(now.getTime()+i*60*60*1000));
- const timeLabel=d=>d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
- const head='<div class="epg-head"><div>CHANNEL / NOW</div>'+times.map(t=>'<div>'+timeLabel(t)+'</div>').join('')+'</div>';
- const body=rows.slice(0,500).map(({channel,shows})=>{
-  const cells=Array.from({length:4},(_,i)=>{
-   const p=shows[i];
-   if(!p)return '<div class="epg-program empty">No listing available</div>';
-   const current=p.start<=now&&p.stop>now;
-   return '<div class="epg-program '+(current?'current':'')+'"><small>'+(current?'NOW · ':'')+timeLabel(p.start)+' – '+timeLabel(p.stop)+'</small><strong>'+esc(p.title)+'</strong></div>';
+ const filtered=rows.filter(({channel})=>{
+  if(filter==='All')return true;
+  if(filter==='HD')return /\\bhd\\b|1080|4k/i.test(channel.name+' '+channel.tvgName);
+  if(filter==='Favourites')return favourites.has(channel.id);
+  const g=(channel.group||'').toLowerCase();
+  return g.includes(filter.toLowerCase())|| (filter==='Entertainment'&&/entertain|general|series/i.test(g))||(filter==='Documentaries'&&/doc/i.test(g))||(filter==='Lifestyle'&&/lifestyle/i.test(g))||(filter==='Movies'&&/movie|film/i.test(g))||(filter==='Sports'&&/sport/i.test(g));
+ });
+ const timeLabel=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).replace(':00','');
+ const head='<div class="sky-grid-head"><div>CHANNEL</div>'+Array.from({length:slots},(_,i)=>'<div>'+timeLabel(new Date(startTime.getTime()+i*slotMs))+'</div>').join('')+'</div>';
+ const body=filtered.slice(0,160).map(({channel,shows})=>{
+  const cells=Array.from({length:slots},(_,i)=>{
+   const a=new Date(startTime.getTime()+i*slotMs),b=new Date(a.getTime()+slotMs);
+   const p=shows.find(x=>x.start<b&&x.stop>a);
+   if(!p)return '<div class="sky-program empty-slot">—</div>';
+   const active=p.start<=now&&p.stop>now;
+   return '<div class="sky-program '+(active?'selected-program':'')+'" title="'+esc(p.title)+'"><strong>'+esc(p.title)+'</strong><small>'+timeLabel(p.start)+' – '+timeLabel(p.stop)+'</small></div>';
   }).join('');
-  return '<div class="epg-row"><div class="epg-channel"><span class="logo">'+(channel.logo?'<img src="'+esc(channel.logo)+'" loading="lazy" onerror="this.remove()">':'TV')+'</span><span class="chname">'+esc(channel.name)+'</span><button class="btn secondary" style="margin-left:auto;padding:6px 8px;font-size:10px" data-guide-play="'+channel.id+'">Watch</button></div>'+cells+'</div>';
+  return '<div class="sky-grid-row"><div class="sky-channel"><b>'+esc(channel.number||'')+'</b><span>'+(channel.logo?'<img src="'+esc(channel.logo)+'" onerror="this.remove()">':'')+'</span><strong>'+esc(channel.name)+'</strong><button class="btn secondary" data-guide-play="'+channel.id+'">WATCH</button></div>'+cells+'</div>';
  }).join('');
- $('guideChannels').innerHTML=rows.length?head+body:'<div class="emptylist">No matching listings found.<br><br>Playlist channels: '+allChannels.length+' · Channels with tvg-id: '+allChannels.filter(c=>c.tvgId).length+' · XMLTV channels: '+guideChannelNames.length+'<br><br>Example playlist IDs: '+esc(allChannels.slice(0,5).map(c=>c.tvgId||'(none)').join(', '))+'<br>Example guide IDs: '+esc(guideChannelNames.slice(0,5).map(ch=>ch.id).join(', '))+'</div>';
+ $('guideChannels').innerHTML=filtered.length?head+body:'<div class="emptylist">No matching listings found for this category. Try All Channels or check that your playlist channel IDs match the XMLTV guide.</div>';
+ const title=filter==='All'?'ALL CHANNELS':filter.toUpperCase();
+ const el=$('skyCategoryTitle');if(el)el.textContent=title;
+ const info=$('skyCategoryInfo');if(info)info.textContent='Your complete Dragon TV guide. Browse programme times, select a channel and press Watch to start viewing.';
+ const clock=$('skyClock');if(clock)clock.textContent=now.toLocaleDateString([], {weekday:'short',day:'2-digit',month:'short'})+'  '+timeLabel(now);
+ const mini=$('miniGuideVideo');if(mini&&$('video').srcObject!==mini.srcObject&&$('video').currentSrc){try{mini.src=$('video').currentSrc;mini.play().catch(()=>{});}catch(_){}}
+ const tabs=$('skyGuideTabs');if(tabs)tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',b.dataset.guideFilter===filter));
 }
 
 const vrButton=$('vrMode');
@@ -350,7 +407,7 @@ vrButton.addEventListener('click',async()=>{
 });
 document.addEventListener('fullscreenchange',()=>{vrButton.textContent=document.fullscreenElement?'Exit Theatre':'VR / Theatre';});
 function play(c){$('playing').textContent=c.name;$('playing').dataset.id=c.id;$('group').textContent=c.group;$('empty').style.display='none';const video=$('video');if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();if(Hls.isSupported()){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));}else{video.src=c.url;video.play().catch(()=>{});}render();}
-$('guideChannels').addEventListener('click',e=>{const b=e.target.closest('[data-guide-play]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.guidePlay));if(c)play(c);});$('reloadGuide').onclick=loadGuide;$('channels').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.id));if(c)play(c);});$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b){category=b.dataset.group;render();}});$('search').addEventListener('input',render);document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();}));
+$('guideChannels').addEventListener('click',e=>{const b=e.target.closest('[data-guide-play]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.guidePlay));if(c)play(c);});$('skyGuideTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-guide-filter]');if(!b)return;window.guideFilter=b.dataset.guideFilter;renderGuide();});$('reloadGuide').onclick=loadGuide;$('channels').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.id));if(c)play(c);});$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b){category=b.dataset.group;render();}});$('search').addEventListener('input',render);document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();}));
 $('channels').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-id]');if(!b)return;e.preventDefault();const id=Number(b.dataset.id);favourites.has(id)?favourites.delete(id):favourites.add(id);render();});$('addPlaylist').onclick=()=>{$('modal').classList.add('open');$('playlistUrl').value='';$('playlistUrl').focus();};$('cancel').onclick=()=>$('modal').classList.remove('open');$('loadCustom').onclick=()=>{const url=$('playlistUrl').value.trim();if(url){$('modal').classList.remove('open');loadPlaylist(url);}};$('reload').onclick=()=>loadPlaylist(playlistUrl);loadPlaylist(DEFAULT_PLAYLIST);loadGuide();
 </script>
 <script type="module">
