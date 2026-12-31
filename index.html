@@ -108,6 +108,55 @@ button:focus-visible,input:focus-visible{outline:3px solid #83d5ff;outline-offse
 .guide-line time{color:#9db6ca;font-variant-numeric:tabular-nums}
 .channel-guide.muted{font-size:10px;color:#829bb0}
 @media(max-width:760px){.channel-guide{margin-top:6px}.guide-line{font-size:10px;grid-template-columns:34px minmax(0,1fr) auto}}
+
+/* Refined Sky+ style set-top-box layout */
+body{background:#07111e;color:#f5f8fc}
+header{height:66px;padding:0 clamp(16px,3vw,48px);background:linear-gradient(180deg,#102c4b,#071a30);border-bottom:2px solid #168bd2}
+.brand{letter-spacing:.4px}.brandmark{background:linear-gradient(135deg,#42b7ff,#075b9b);box-shadow:0 0 16px #168bd255}
+nav{gap:3px}nav button{padding:11px 17px;border-radius:3px;font-weight:700;font-size:13px}
+nav button.active{background:#0878bd;box-shadow:inset 0 -3px #8cddff}
+.search{background:#06182a;border:1px solid #3b6687;border-radius:3px}
+main{max-width:1500px;padding-top:22px}
+.hero{min-height:115px;padding:20px 26px;background:linear-gradient(100deg,#124e7e,#0b2a49 60%,#071a30);border:1px solid #27618b;border-left:5px solid #32aef5;border-radius:3px;margin-bottom:20px}
+.hero h1{font-size:clamp(24px,3vw,34px);margin:4px 0}.hero-icon{font-size:48px}
+.sectionhead{margin:20px 0 10px}.sectionhead h2{font-size:18px;letter-spacing:.1px}
+.layout{gap:12px}
+.playerbox,.sidebar,.channel{border-radius:3px;background:#0d2136;border-color:#294b68;box-shadow:0 3px 10px #0004}
+.playerinfo{background:#0a1b2d}
+.sidebar{padding:15px}
+.channels{gap:8px}
+.channel{padding:12px;min-height:68px;transition:background .12s,border-color .12s}
+.channel:hover,.channel.selected{background:#164a72;border-color:#5dc8ff;box-shadow:inset 4px 0 #52c5ff}
+.logo{background:#183d5c;border-radius:3px}
+.channel-guide{background:#081a2b;padding:9px;border:1px solid #254b6b;border-radius:2px}
+.guide-line{grid-template-columns:42px minmax(0,1fr) 48px;font-size:11px}
+.guide-line b{color:#64caff}
+.chip{border-radius:3px;padding:8px 13px}
+.chip.active{background:#0878bd;border-color:#60caff}
+.btn{border-radius:3px}
+#guideChannels{display:grid;grid-template-columns:1fr;gap:7px}
+#guideChannels .channel{display:grid!important;grid-template-columns:minmax(145px,220px) minmax(0,1fr);align-items:stretch;gap:0;padding:0;min-height:0}
+#guideChannels .channel>div:first-child{margin:0!important;padding:13px;background:#102d49;border-right:1px solid #315674;align-self:stretch}
+#guideChannels .channel>div:first-child .logo{flex:0 0 38px;width:38px;height:38px}
+#guideChannels .channel>div:first-child .btn{align-self:center}
+#guideChannels .channel>div:not(:first-child){padding:10px 13px;border-top:1px solid #25445e}
+#guideChannels .channel>div:not(:first-child):first-of-type{border-top:0}
+#guideChannels .channel strong{display:block;color:#f5f9ff;font-size:13px}
+#guideChannels .channel .chgroup{font-size:11px;color:#9db9ce}
+#guideChannels .channel .sidehint{margin-top:4px}
+#guideChannels .channel .chgroup:has(+ .sidehint){line-height:1.5}
+#guideChannels .channel>div:first-child>span:nth-child(2){min-width:0}
+#guideChannels .channel>div:first-child .chname{white-space:normal}
+#guideChannels .channel>div:first-child .btn{font-size:11px;padding:7px 10px}
+@media(max-width:760px){
+ header{height:auto;padding:10px 13px}
+ nav button{padding:10px 12px}
+ .hero{min-height:0;padding:17px}
+ #guideChannels .channel{grid-template-columns:minmax(0,1fr)}
+ #guideChannels .channel>div:first-child{border-right:0;border-bottom:1px solid #315674}
+ #guideChannels .channel>div:not(:first-child){padding:9px 12px}
+}
+
 </style></head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="live">Live TV</button><button data-view="guide">TV Guide</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
@@ -155,7 +204,10 @@ function renderGuide(){
   const shows=(programsByChannel.get(id)||[]).sort((a,b)=>a.start-b.start).slice(0,4);
   return {channel:c,shows};
  }).filter(x=>x.shows.length);
- $('guideChannels').innerHTML=rows.length?rows.slice(0,500).map(x=>'<article class="channel" style="display:block;cursor:default"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="logo">'+(x.channel.logo?'<img src="'+esc(x.channel.logo)+'" loading="lazy">':'TV')+'</span><span><span class="chname">'+esc(x.channel.name)+'</span><span class="chgroup">'+esc(x.channel.group)+'</span></span><button class="btn secondary" style="margin-left:auto" data-guide-play="'+x.channel.id+'">Watch</button></div>'+x.shows.map(p=>'<div style="border-top:1px solid var(--line);padding:8px 0"><strong style="font-size:13px">'+esc(p.title)+'</strong><div class="chgroup">'+p.start.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' – '+p.stop.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+(p.start<=now&&p.stop>now?' · NOW':'')+'</div>'+(p.desc?'<div class="sidehint">'+esc(p.desc.slice(0,180))+'</div>':'')+'</div>').join('')+'</article>').join(''):'<div class="emptylist">No matching listings found.<br><br>Playlist channels: '+allChannels.length+'<br>Channels with tvg-id: '+allChannels.filter(c=>c.tvgId).length+'<br>XMLTV channels: '+guideChannelNames.length+'<br><br>Example playlist IDs: '+esc(allChannels.slice(0,5).map(c=>c.tvgId||'(none)').join(', '))+'<br>Example guide IDs: '+esc(guideChannelNames.slice(0,5).map(ch=>ch.id).join(', '))+'</div>';
+ $('guideChannels').innerHTML=rows.length?rows.slice(0,500).map(x=>{
+  const nowShow=x.shows.find(p=>p.start<=now&&p.stop>now);
+  return '<article class="channel" style="cursor:default"><div style="display:flex;align-items:center;gap:10px"><span class="logo">'+(x.channel.logo?'<img src="'+esc(x.channel.logo)+'" loading="lazy" onerror="this.remove()">':'TV')+'</span><span style="flex:1;min-width:0"><span class="chname">'+esc(x.channel.name)+'</span><span class="chgroup">'+esc(x.channel.group)+'</span></span><button class="btn secondary" data-guide-play="'+x.channel.id+'">Watch</button></div>'+x.shows.map(p=>'<div><div class="chgroup">'+(p===nowShow?'● NOW · ':'')+p.start.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' – '+p.stop.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div><strong>'+esc(p.title)+'</strong>'+(p.desc?'<div class="sidehint">'+esc(p.desc.slice(0,180))+'</div>':'')+'</div>').join('')+'</article>';
+ }).join(''):'<div class="emptylist">No matching listings found.<br><br>Playlist channels: '+allChannels.length+'<br>Channels with tvg-id: '+allChannels.filter(c=>c.tvgId).length+'<br>XMLTV channels: '+guideChannelNames.length+'<br><br>Example playlist IDs: '+esc(allChannels.slice(0,5).map(c=>c.tvgId||'(none)').join(', '))+'<br>Example guide IDs: '+esc(guideChannelNames.slice(0,5).map(ch=>ch.id).join(', '))+'</div>';
 }
 
 const vrButton=$('vrMode');
