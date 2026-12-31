@@ -158,6 +158,10 @@ main{max-width:1500px;padding-top:22px}
 }
 
 
+/* Keep the channel browser compact so the combined TV guide is immediately below it */
+#channels{max-height:520px;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:2px}
+#guidePanel{display:block!important;margin-top:18px;min-height:180px;visibility:visible!important;opacity:1!important}
+#guidePanel #guideChannels{min-height:90px}
 /* Dragon TV classic satellite-receiver guide skin */
 :root{--bg:#06182b;--panel:#102b49;--line:#31577b;--red:#168bd2;--muted:#b5c9dc}
 body{background:#06182b;color:#f4f8ff;font-family:Arial,Helvetica,sans-serif}
@@ -323,7 +327,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be2ff;outline-offse
 <div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><button class="btn secondary" id="pcvrMode" type="button" title="Enter immersive VR on a standalone or PC-connected headset">Standalone VR</button><span class="live">● LIVE</span></div></div>
 <aside class="sidebar"><h3>Playlist</h3><div class="sidehint" id="playlistStatus">Loading the default US playlist…</div><div class="side-actions"><button class="btn" id="addPlaylist">Add playlist</button><button class="btn secondary" id="reload">Reload</button></div><p class="sidehint">Dragon TV is a player, not a channel provider. Only use streams you are authorised to access.</p></aside></section>
 <div class="sectionhead"><h2 id="listTitle">All channels</h2><span class="sub" id="shown"></span></div><div id="filters" class="filters"></div><section id="channels" class="channels"><div class="emptylist">Loading channels…</div></section>
-<section id="guidePanel" style="display:none"><div class="side-actions" style="margin:12px 0"><button class="btn secondary" id="reloadGuide">Reload TV guide</button><span class="sidehint" id="guideStatus">Loading programme guide…</span></div><div id="skyGuideChrome">
+<section id="guidePanel"><div class="side-actions" style="margin:12px 0"><button class="btn secondary" id="reloadGuide">Reload TV guide</button><span class="sidehint" id="guideStatus">Loading programme guide…</span></div><div id="skyGuideChrome">
  <div class="sky-topbar"><span class="sky-top-active">▦ &nbsp; TV GUIDE</span><span>◉</span><span>☼</span><span>◆</span><span>♟</span><span>◖</span><span>⌕</span><span>▣</span><span class="sky-clock" id="skyClock"></span></div>
  <div class="sky-info"><div class="sky-info-copy"><b id="skyCategoryTitle">ALL CHANNELS</b><p id="skyCategoryInfo">Browse what's on now and next. Select a programme to see its details, or choose Watch to start the channel.</p><small>DRAGON TV · PROGRAMME GUIDE</small></div><div class="sky-mini"><video id="miniGuideVideo" muted playsinline></video><span>MINI TV</span></div></div>
  <div class="sky-tabs" id="skyGuideTabs"><button class="chosen" data-guide-filter="All">ALL CHANNELS</button><button data-guide-filter="HD">HD</button><button data-guide-filter="Entertainment">ENTERTAIN</button><button data-guide-filter="Documentaries">DOCS</button><button data-guide-filter="Lifestyle">LIFESTYLE</button><button data-guide-filter="Movies">MOVIES</button><button data-guide-filter="Sports">SPORTS</button><button data-guide-filter="Favourites">FAVOURITES</button></div>
