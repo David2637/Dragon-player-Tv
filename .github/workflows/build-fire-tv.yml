@@ -1,4 +1,4 @@
-name: Build Dragon TV Fire TV APK
+name: Build Dragon TV Fire TV APK # Includes Fire TV remote controls
 
 on:
   push:
