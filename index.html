@@ -415,18 +415,20 @@ function play(c){$('playing').textContent=c.name;$('playing').dataset.id=c.id;$(
 $('guideChannels').addEventListener('click',e=>{const b=e.target.closest('[data-guide-play]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.guidePlay));if(c)play(c);});$('skyGuideTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-guide-filter]');if(!b)return;window.guideFilter=b.dataset.guideFilter;renderGuide();});$('reloadGuide').onclick=loadGuide;$('channels').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.id));if(c)play(c);});$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b){category=b.dataset.group;render();}});$('search').addEventListener('input',render);document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();}));
 $('channels').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-id]');if(!b)return;e.preventDefault();const id=Number(b.dataset.id);favourites.has(id)?favourites.delete(id):favourites.add(id);render();});$('addPlaylist').onclick=()=>{$('modal').classList.add('open');$('playlistUrl').value='';$('playlistUrl').focus();};$('cancel').onclick=()=>$('modal').classList.remove('open');$('loadCustom').onclick=()=>{const url=$('playlistUrl').value.trim();if(url){$('modal').classList.remove('open');loadPlaylist(url);}};$('reload').onclick=()=>loadPlaylist(playlistUrl);loadPlaylist(DEFAULT_PLAYLIST);loadGuide();
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+<script>
 const pcvrButton=document.getElementById('pcvrMode');
-const video=document.getElementById('video');
-let xrRenderer=null,xrSession=null,xrScreen=null,xrTexture=null;
+const pcvrVideo=document.getElementById('video');
+let xrRenderer=null,xrSession=null,xrScreen=null,xrTexture=null,threeModule=null;
 pcvrButton.addEventListener('click',async()=>{
  try{
-  if(!navigator.xr){alert('WebXR is not available here. Open Dragon TV in your headset’s built-in browser (for standalone VR), or in a WebXR-compatible PC browser.');return;}
+  if(!navigator.xr){alert('WebXR is not available in this browser. Use a WebXR-compatible headset browser for immersive VR.');return;}
   const supported=await navigator.xr.isSessionSupported('immersive-vr');
-  if(!supported){alert('This browser cannot start immersive VR. On a standalone headset, use its built-in browser and make sure browser VR permissions are enabled. On PC, check that your headset runtime is running.');return;}
-  if(!video.src && !video.currentSrc){alert('Choose a channel first, then press PCVR.');return;}
-  if(video.paused){try{await video.play();}catch(e){alert('Start playback first, then press PCVR.');return;}}
+  if(!supported){alert('This browser cannot start immersive VR. Check that your headset browser and VR runtime support WebXR.');return;}
+  if(!pcvrVideo.src&&!pcvrVideo.currentSrc){alert('Choose a channel first, then press Standalone VR.');return;}
+  if(pcvrVideo.paused){try{await pcvrVideo.play();}catch(e){alert('Start playback first, then press Standalone VR.');return;}}
+  pcvrButton.disabled=true;pcvrButton.textContent='Starting VR…';
+  if(!threeModule)threeModule=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const THREE=threeModule;
   if(!xrRenderer){
    xrRenderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
    xrRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -438,31 +440,24 @@ pcvrButton.addEventListener('click',async()=>{
    const scene=new THREE.Scene();scene.background=new THREE.Color(0x050508);
    const camera=new THREE.PerspectiveCamera(70,window.innerWidth/window.innerHeight,0.1,100);
    const geometry=new THREE.PlaneGeometry(5.4,3.04);
-   xrTexture=new THREE.VideoTexture(video);
+   xrTexture=new THREE.VideoTexture(pcvrVideo);
    xrTexture.colorSpace=THREE.SRGBColorSpace;
    xrTexture.minFilter=THREE.LinearFilter;
    xrTexture.magFilter=THREE.LinearFilter;
    const material=new THREE.MeshBasicMaterial({map:xrTexture,side:THREE.DoubleSide});
-   xrScreen=new THREE.Mesh(geometry,material);
-   xrScreen.position.set(0,1.6,-4.2);
-   scene.add(xrScreen);
+   xrScreen=new THREE.Mesh(geometry,material);xrScreen.position.set(0,1.6,-4.2);scene.add(xrScreen);
    xrRenderer.setAnimationLoop(()=>xrRenderer.render(scene,camera));
-   xrRenderer.userData.scene=scene;
-   xrRenderer.userData.camera=camera;
   }
   xrRenderer.domElement.style.display='block';
   xrSession=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking']});
   await xrRenderer.xr.setSession(xrSession);
   pcvrButton.textContent='Exit VR';
-  xrSession.addEventListener('end',()=>{
-   xrSession=null;
-   if(xrRenderer)xrRenderer.domElement.style.display='none';
-   pcvrButton.textContent='Standalone VR';
-  },{once:true});
+  xrSession.addEventListener('end',()=>{xrSession=null;if(xrRenderer)xrRenderer.domElement.style.display='none';pcvrButton.textContent='Standalone VR';},{once:true});
  }catch(err){
   console.error('PCVR launch failed',err);
-  alert('Could not start VR: '+(err&&err.message?err.message:'VR session unavailable')+'. Check your headset connection and browser permissions.');
- }
+  pcvrButton.textContent='Standalone VR';
+  alert('Could not start VR: '+(err&&err.message?err.message:'VR session unavailable')+'.');
+ }finally{pcvrButton.disabled=false;}
 });
 </script>
 </body></html>
