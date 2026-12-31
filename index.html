@@ -75,7 +75,7 @@ main{max-width:1500px;margin:auto;padding:30px 4vw 60px}.hero{padding:28px 30px;
 </style></head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="live">Live TV</button><button data-view="guide">TV Guide</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
-<div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><span class="live">● LIVE</span></div></div>
+<div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><button class="btn secondary" id="pcvrMode" type="button" title="Enter immersive PC virtual reality">PCVR</button><span class="live">● LIVE</span></div></div>
 <aside class="sidebar"><h3>Playlist</h3><div class="sidehint" id="playlistStatus">Loading the default US playlist…</div><div class="side-actions"><button class="btn" id="addPlaylist">Add playlist</button><button class="btn secondary" id="reload">Reload</button></div><p class="sidehint">Dragon TV is a player, not a channel provider. Only use streams you are authorised to access.</p></aside></section>
 <div class="sectionhead"><h2 id="listTitle">All channels</h2><span class="sub" id="shown"></span></div><div id="filters" class="filters"></div><section id="channels" class="channels"><div class="emptylist">Loading channels…</div></section><section id="guidePanel" style="display:none"><div class="side-actions" style="margin:12px 0"><button class="btn secondary" id="reloadGuide">Reload TV guide</button><span class="sidehint" id="guideStatus">Loading programme guide…</span></div><div id="guideChannels" class="channels"><div class="emptylist">Loading TV guide…</div></div></section></main>
 <footer>Dragon TV · Personal streaming player · Stream availability depends on the playlist provider.</footer>
@@ -125,4 +125,55 @@ document.addEventListener('fullscreenchange',()=>{vrButton.textContent=document.
 function play(c){$('playing').textContent=c.name;$('playing').dataset.id=c.id;$('group').textContent=c.group;$('empty').style.display='none';const video=$('video');if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();if(Hls.isSupported()){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));}else{video.src=c.url;video.play().catch(()=>{});}render();}
 $('guideChannels').addEventListener('click',e=>{const b=e.target.closest('[data-guide-play]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.guidePlay));if(c)play(c);});$('reloadGuide').onclick=loadGuide;$('channels').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const c=allChannels.find(x=>x.id===Number(b.dataset.id));if(c)play(c);});$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b){category=b.dataset.group;render();}});$('search').addEventListener('input',render);document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render();}));
 $('channels').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-id]');if(!b)return;e.preventDefault();const id=Number(b.dataset.id);favourites.has(id)?favourites.delete(id):favourites.add(id);render();});$('addPlaylist').onclick=()=>{$('modal').classList.add('open');$('playlistUrl').value='';$('playlistUrl').focus();};$('cancel').onclick=()=>$('modal').classList.remove('open');$('loadCustom').onclick=()=>{const url=$('playlistUrl').value.trim();if(url){$('modal').classList.remove('open');loadPlaylist(url);}};$('reload').onclick=()=>loadPlaylist(playlistUrl);loadPlaylist(DEFAULT_PLAYLIST);loadGuide();
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const pcvrButton=document.getElementById('pcvrMode');
+const video=document.getElementById('video');
+let xrRenderer=null,xrSession=null,xrScreen=null,xrTexture=null;
+pcvrButton.addEventListener('click',async()=>{
+ try{
+  if(!navigator.xr){alert('WebXR is not available in this browser. For PCVR, use a WebXR-compatible browser such as Chrome or Edge with your VR runtime running.');return;}
+  const supported=await navigator.xr.isSessionSupported('immersive-vr');
+  if(!supported){alert('This browser cannot start immersive VR. Check that your PCVR headset is connected, its runtime is running, and WebXR is enabled.');return;}
+  if(!video.src && !video.currentSrc){alert('Choose a channel first, then press PCVR.');return;}
+  if(video.paused){try{await video.play();}catch(e){alert('Start playback first, then press PCVR.');return;}}
+  if(!xrRenderer){
+   xrRenderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+   xrRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+   xrRenderer.setSize(window.innerWidth,window.innerHeight);
+   xrRenderer.xr.enabled=true;
+   xrRenderer.setClearColor(0x050508,1);
+   xrRenderer.domElement.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:99999;display:none';
+   document.body.appendChild(xrRenderer.domElement);
+   const scene=new THREE.Scene();scene.background=new THREE.Color(0x050508);
+   const camera=new THREE.PerspectiveCamera(70,window.innerWidth/window.innerHeight,0.1,100);
+   const geometry=new THREE.PlaneGeometry(5.4,3.04);
+   xrTexture=new THREE.VideoTexture(video);
+   xrTexture.colorSpace=THREE.SRGBColorSpace;
+   xrTexture.minFilter=THREE.LinearFilter;
+   xrTexture.magFilter=THREE.LinearFilter;
+   const material=new THREE.MeshBasicMaterial({map:xrTexture,side:THREE.DoubleSide});
+   xrScreen=new THREE.Mesh(geometry,material);
+   xrScreen.position.set(0,1.6,-4.2);
+   scene.add(xrScreen);
+   xrRenderer.setAnimationLoop(()=>xrRenderer.render(scene,camera));
+   xrRenderer.userData.scene=scene;
+   xrRenderer.userData.camera=camera;
+  }
+  xrRenderer.domElement.style.display='block';
+  xrSession=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor','hand-tracking']});
+  await xrRenderer.xr.setSession(xrSession);
+  pcvrButton.textContent='Exit PCVR';
+  xrSession.addEventListener('end',()=>{
+   xrSession=null;
+   if(xrRenderer)xrRenderer.domElement.style.display='none';
+   pcvrButton.textContent='PCVR';
+  },{once:true});
+ }catch(err){
+  console.error('PCVR launch failed',err);
+  alert('Could not start PCVR: '+(err&&err.message?err.message:'VR session unavailable')+'. Check your headset connection and browser permissions.');
+ }
+});
+</script>
+</body></html>
