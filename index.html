@@ -72,6 +72,32 @@ main{max-width:1500px;margin:auto;padding:30px 4vw 60px}.hero{padding:28px 30px;
 }
 @media(hover:none){.channel:hover{border-color:var(--line);background:var(--panel)}.channel:active{border-color:#a72b38;background:#201419}}
 
+
+/* Set-top-box inspired interface: navy panels, blue focus states and TV-style listings */
+:root{--bg:#071322;--panel:#10243a;--red:#168bd2;--muted:#a9bfd2;--line:#25445e}
+body{background:radial-gradient(ellipse at 50% -20%,#183d5c 0,#071322 55%);color:#f4f8fc}
+header{background:#071a2beF;border-bottom:1px solid #2b5574;box-shadow:0 5px 22px #0006}
+.brand b{color:#55b9f3}.brandmark{background:linear-gradient(145deg,#31a8ee,#0866a8);border-radius:5px}
+nav button{border-radius:4px;color:#c0d2e0}nav button.active,nav button:hover{background:#176da5;color:#fff;box-shadow:inset 0 -3px #7bd0ff}
+.search{background:#0d2236;border-color:#31516b;border-radius:4px}
+main{max-width:1600px}
+.hero{background:linear-gradient(110deg,#123d60,#0b2137 65%,#123d60);border:1px solid #32658a;border-radius:5px;box-shadow:0 8px 24px #0003}
+.eyebrow{color:#76ceff}.hero p{color:#c7d9e8}.hero-icon{filter:drop-shadow(0 6px 18px #168bd266)}
+.playerbox,.sidebar,.channel{background:linear-gradient(180deg,#132b43,#0e2033);border:1px solid #2b4d69;border-radius:5px;box-shadow:0 4px 12px #0003}
+.video-wrap{background:#02070d}.playerinfo{background:#0b1b2b;border-top:1px solid #25445e}
+.live{color:#65c8ff}
+.btn{background:linear-gradient(#2599df,#0866a8);border:1px solid #56b7ef;border-radius:4px;box-shadow:0 2px 5px #0004}
+.btn.secondary{background:linear-gradient(#29445c,#172c40);border:1px solid #41627d;color:#f2f7fb}
+.channel{border-radius:4px}.channel:hover,.channel.selected{border-color:#62c8ff;background:#17436a;box-shadow:0 0 0 1px #62c8ff}
+.logo{background:#1b3b56;border-radius:4px;color:#8dd7ff}
+.chgroup,.sub{color:#a9bfd2}
+.chip{background:#10263b;border:1px solid #31516b;border-radius:4px;color:#c5d8e7}
+.chip.active{background:#126da8;border-color:#6bc9ff;color:white}
+.emptylist{border:1px dashed #42617a;border-radius:5px;color:#b8ccdc}
+.modal{background:#000b}.dialog{background:#10243a;border:1px solid #3b6685;border-radius:5px}.dialog input{background:#071a2a;border-color:#3a5b76;border-radius:4px}
+footer{border-color:#25445e;color:#8da8bd}
+button:focus-visible,input:focus-visible{outline:3px solid #83d5ff;outline-offset:2px}
+@media(max-width:760px){header{background:#071a2b}.hero{border-radius:5px}.channel{border-radius:4px}}
 </style></head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="live">Live TV</button><button data-view="guide">TV Guide</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
