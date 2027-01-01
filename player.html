@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0d">
-<title>Dragon TV</title>
+<title>Dragon TV - Classic TV Guide</title>
 <style>
 :root{--bg:#09090c;--panel:#141419;--red:#e32636;--muted:#a4a4ad;--line:#292931}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f8;font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
 header{height:70px;display:flex;align-items:center;gap:22px;padding:0 4vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0dee;backdrop-filter:blur(14px);z-index:5}.brand{font-size:22px;font-weight:850;white-space:nowrap}.brand b{color:var(--red)}.brandmark{display:inline-grid;place-items:center;background:var(--red);width:34px;height:34px;border-radius:10px;margin-right:9px}nav{display:flex;gap:7px}nav button{background:none;border:0;color:var(--muted);padding:10px 13px;border-radius:9px;cursor:pointer;font:inherit}nav button.active,nav button:hover{color:white;background:#24242b}.search{margin-left:auto;width:min(280px,30vw);background:#19191f;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:white;outline:none}
@@ -321,7 +321,55 @@ button:focus-visible,input:focus-visible{outline:3px solid #9be2ff;outline-offse
 .red-dot{background:#d72b38}.green-dot{background:#20a64b}.yellow-dot{background:#e4b327}.blue-dot{background:#258bd5}
 @media(max-width:760px){.sky-info{grid-template-columns:1fr 120px;gap:8px;padding:10px 5px}.sky-mini{height:76px}.sky-info-copy p{font-size:11px}.sky-topbar span:not(.sky-clock){min-width:32px;padding:8px 5px}.sky-topbar .sky-top-active{min-width:120px!important}.sky-shortcuts{gap:9px;font-size:10px}.sky-shortcuts b{display:none}#guideChannels{max-height:65vh}}
 
-</style></head><body>
+</style><style>
+/* Unified Dragon TV classic receiver interface */
+:root{--bg:#06182b;--panel:#102b49;--line:#31577b;--red:#168bd2;--muted:#b5c9dc}
+html{background:#020b15}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#17436a 0,#06182b 58%);font-family:Arial,Helvetica,sans-serif;color:#f4f8ff}
+header{height:66px;padding:0 clamp(14px,3vw,46px);gap:20px;background:linear-gradient(180deg,#1b4770,#09213d);border-bottom:3px solid #168bd2;box-shadow:0 5px 18px #0008}
+.brand{font-size:22px;letter-spacing:.4px;color:#fff}.brand b{color:#8cddff}
+.brandmark{width:36px;height:36px;border-radius:3px;background:linear-gradient(145deg,#42b7ff,#075b9b);box-shadow:0 0 14px #168bd255}
+nav{gap:4px}nav button{padding:11px 17px;border-radius:2px;color:#d4e8f8;font-weight:700;font-size:13px}
+nav button.active,nav button:hover{background:#0878bd;color:#fff;box-shadow:inset 0 -3px #a4e5ff}
+.search{background:#06182b;border:1px solid #4b7596;border-radius:2px;color:#fff}
+main{max-width:1450px;padding:18px clamp(12px,3vw,42px) 34px}
+.hero{min-height:86px;padding:16px 22px;margin-bottom:16px;border:1px solid #3d719c;border-left:5px solid #35b9fa;border-radius:2px;background:linear-gradient(105deg,#174f7f,#0b2a4b 75%);box-shadow:0 4px 15px #0005}
+.hero h1{font-size:clamp(24px,3vw,32px);margin:3px 0}.hero p{font-size:12px;color:#d0e2f1}.eyebrow{color:#8cddff}
+.hero-icon{font-size:42px}
+.sectionhead{margin:15px 0 8px}.sectionhead h2{font-size:17px;color:#f4f8ff}
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(245px,.7fr);gap:10px}
+.playerbox,.sidebar,.channel{background:#102a46;border:1px solid #315778;border-radius:2px;box-shadow:0 2px 7px #0005}
+.video-wrap{background:#000;aspect-ratio:16/9}.playerinfo{padding:11px 13px;background:#0a2038;border-top:1px solid #315778}
+.sidebar{padding:13px}.sidebar h3{font-size:14px;color:#9bdcff}
+.btn{border-radius:2px;background:linear-gradient(#229ce3,#0868a9);border:1px solid #65c5f4;box-shadow:0 2px 4px #0005}
+.btn.secondary{background:linear-gradient(#355878,#183653);border-color:#52789a}
+.filters{margin:10px 0}.chip{border-radius:2px;background:#102d4b;border-color:#426687;color:#d4e8f8}.chip.active{background:#0878bd;border-color:#82d7ff}
+#channels{max-height:310px;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.channel{border-radius:2px;padding:9px}.channel:hover,.channel.selected{background:#164a72;border-color:#5dc8ff;box-shadow:inset 4px 0 #52c5ff}
+.logo{border-radius:2px;background:#183d5c;color:#8dd7ff}
+#guidePanel{margin-top:15px!important;background:#071b30;border:1px solid #315778;padding:8px;border-radius:2px}
+#guidePanel:before{content:'DRAGON TV  /  TV GUIDE';display:block;padding:10px 13px;background:linear-gradient(#1b5688,#0d345a);border:1px solid #3e729a;color:#fff;font-size:13px;font-weight:bold;letter-spacing:.6px}
+#guidePanel>.side-actions{padding:3px}
+#skyGuideChrome{background:#071a2d;border:1px solid #315778}
+.sky-topbar{background:linear-gradient(#1c5688,#0d345a);border-bottom:2px solid #58bff2}
+.sky-info{background:linear-gradient(100deg,#123d60,#0a2037);border-bottom:1px solid #315778}
+.sky-tabs{background:#0b2742;border-bottom:1px solid #315778}
+.sky-tabs button{border-radius:0;color:#c9e0f2}.sky-tabs button.chosen{background:#0878bd;color:white;box-shadow:inset 0 -3px #9be2ff}
+#guideChannels{background:#06172a;border:1px solid #294d70;overflow:auto}
+.sky-grid-head{background:#17446e;color:#e9f6ff;border-bottom:2px solid #5abcf0}
+.sky-grid-row{border-bottom:1px solid #294d70}
+.sky-channel{background:#102d49;border-right:1px solid #315674}
+.sky-program{background:#102b49;border-right:1px solid #294d70;color:#f1f7fc}
+.sky-program.selected-program{background:#f2d52c;color:#101820;border:1px solid #fff1a6}
+.sky-program.selected-program small{color:#26313a}
+.sky-shortcuts{background:#09213a;border:1px solid #315778;color:#d8eafa}
+footer{background:#06182b;border-color:#315778;color:#9db8ce}
+.dialog{background:#10243a;border:1px solid #3b6685;border-radius:3px}.dialog input{background:#071a2a;border-color:#3a5b76;border-radius:2px}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe45c!important;outline-offset:2px}
+@media(max-width:760px){header{height:auto;min-height:62px;padding:9px 12px;gap:8px}nav{order:3;width:100%;overflow-x:auto}nav button{padding:9px 12px}.search{width:min(52%,260px)}main{padding:12px}.hero{padding:14px}.layout{grid-template-columns:1fr}#channels{max-height:260px}.sky-info{gap:8px}.sky-mini{display:none}}
+@media(max-width:420px){.search{order:4;width:100%;max-width:none}.hero-icon{font-size:28px}.channels{grid-template-columns:1fr}}
+</style>
+</head><body>
 <header><div class="brand"><span class="brandmark">🐉</span>DRAGON <b>TV</b></div><nav><button class="active" data-view="home">Home</button><button data-view="favourites">Favourites</button></nav><input id="search" class="search" placeholder="Search channels…" aria-label="Search channels"></header>
 <main><section class="hero"><div><div class="eyebrow">Your screen. Your streams.</div><h1>Welcome to Dragon TV</h1><p>Discover live channels from your playlist. Choose a channel below to start watching.</p></div><div class="hero-icon">🐉</div></section>
 <div class="sectionhead"><h2>Now watching</h2><span id="count" class="sub">Loading playlist…</span></div><section class="layout"><div class="playerbox"><div class="video-wrap"><video id="video" controls playsinline></video><div id="empty" class="empty"><div style="font-size:35px">▶</div><strong>Choose a channel</strong><span>Your selected stream will play here.</span></div></div><div class="playerinfo"><div><strong id="playing">Nothing playing</strong><small id="group">Select a channel to begin</small></div><div style="display:flex;align-items:center;gap:10px"><button class="btn secondary" id="vrMode" type="button" title="Open a large theatre view">VR / Theatre</button><button class="btn secondary" id="pcvrMode" type="button" title="Enter immersive VR on a standalone or PC-connected headset">Standalone VR</button><span class="live">● LIVE</span></div></div>
